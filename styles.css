@@ -1323,6 +1323,20 @@ a:focus-visible, .btn:focus-visible, summary:focus-visible, button:focus-visible
 .site-footer .btn { margin-top: 1rem; }
 .site-footer .footer-meta { margin-top: 0.5rem; }
 
+/* ---------- Alignment: equal heading blocks so card text starts level ----------
+   Headings wrap to a different number of lines in each column, so the body
+   text under them started at a different height in every card. */
+.process-grid { margin-bottom: 2rem; } /* breathing room before the section CTA */
+@media (min-width: 1101px) {
+  .process-step h3 { min-height: 2.6rem; min-height: 2lh; }
+}
+@media (min-width: 901px) {
+  .engage-card h3 { min-height: 2.7rem; min-height: 2lh; }
+  .engage-best { min-height: 2.5rem; min-height: 2lh; }
+  .founder-role { min-height: 2.5rem; min-height: 2lh; }
+  .demo-card h3 { min-height: 2.5rem; min-height: 2lh; }
+}
+
 /* ---------- Final-copy responsive ---------- */
 
 @media (max-width: 1100px) {
