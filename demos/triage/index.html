@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inbox / CRM Triage Demo — Ussari Labs</title>
-<meta name="description" content="Working demo: paste an incoming message, get a rule-based triage — category, urgency with reasons, a drafted reply — and file it on a CRM board. Demo only; a live deployment would use an LLM via the client's account.">
+<meta name="description" content="Paste a message. It gets sorted, a reply is drafted, and it's filed on your board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -124,15 +124,10 @@ blockquote{margin:0 0 16px;padding-left:16px;border-left:4px solid var(--crimson
     <div class="wrap">
       <p class="mono eyebrow">Ussari Labs&nbsp;&nbsp;/&nbsp;&nbsp;AI Automation&nbsp;&nbsp;/&nbsp;&nbsp;Demo 01</p>
       <h1>Inbox / CRM Triage</h1>
-      <p class="lede">Paste an incoming message. The demo sorts it, scores its urgency, drafts a reply — and files it on a CRM board. Everything below runs in your browser. Nothing is sent anywhere.</p>
+      <p class="lede">Paste an incoming message. It gets sorted, scored, a reply is drafted — and filed on your board.</p>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="notice" role="note">
-      <p><strong>Demo — rule-based triage.</strong> This page classifies with keyword / signal scoring in JavaScript (see “How it works” below). A live deployment would use an LLM via the client&rsquo;s own account, and the client pays that usage. The four samples are invented examples, labelled SAMPLE — they are not real customers, and there are no real client results, testimonials, or contact details on this page. The board lives only in this browser tab and resets when the page is reloaded.</p>
-    </div>
-  </div>
 
   <!-- INPUT -->
   <section class="section">
@@ -145,12 +140,12 @@ blockquote{margin:0 0 16px;padding-left:16px;border-left:4px solid var(--crimson
       <textarea id="message-input" placeholder="Paste an incoming message here — for example: Hi, we need a quote for automating our customer replies. What would it cost and how soon could you start?"></textarea>
       <div class="actions">
         <button class="btn" id="triage-btn" type="button">Triage this message</button>
-        <button class="btn btn-ghost" id="triage-all-btn" type="button">Triage all samples</button>
+        <button class="btn btn-ghost" id="triage-all-btn" type="button">Triage all examples</button>
         <button class="btn btn-ghost" id="clear-btn" type="button">Clear board</button>
       </div>
 
       <div class="samples">
-        <label id="samples-label">Or load a sample — click one</label>
+        <label id="samples-label">Or try an example — click one</label>
         <div class="sample-grid" role="group" aria-labelledby="samples-label" id="sample-grid"></div>
       </div>
     </div>
@@ -163,7 +158,7 @@ blockquote{margin:0 0 16px;padding-left:16px;border-left:4px solid var(--crimson
       <h2>Classification &amp; drafted reply</h2>
       <p style="margin-top:12px">The draft is a starting point, written from the classification and the message&rsquo;s own details. Edit it in the box before you would send it — the edited text is what stays on the card.</p>
       <div id="results" aria-live="polite">
-        <p style="margin-top:24px;color:var(--slate)">No message triaged yet. Paste a message above, or load a sample.</p>
+        <p style="margin-top:24px;color:var(--slate)">No message triaged yet. Paste a message above, or try an example.</p>
       </div>
     </div>
   </section>
@@ -182,12 +177,6 @@ blockquote{margin:0 0 16px;padding-left:16px;border-left:4px solid var(--crimson
       </div>
       <div class="summary"><p id="summary-line">0 messages triaged.</p></div>
 
-      <ol class="how">
-        <li><strong>How it works —</strong> the classifier scores the message against four signal lists (lead, complaint, supplier, spam). The highest score wins; a strong spam signal always wins, because a prize / crypto / “click here” message should never be answered as a lead. Ties break in the order spam &gt; complaint &gt; lead &gt; supplier.</li>
-        <li><strong>Urgency 1–5 —</strong> starts at 1 and adds points for urgent words (+2), angry tone (+1), money mentioned (+1), a deadline or date (+1), and a blocked / not-working service (+1), capped at 5. Spam is always urgency 1 — it is deprioritised, not answered.</li>
-        <li><strong>Drafts —</strong> templates filled with details pulled from the message itself: amounts (Rs / $ / £), invoice or order references, dates, and the words that triggered the classification. No name is invented — the draft opens with “Hello,” unless the message itself contains one.</li>
-        <li><strong>Limits —</strong> this is keyword scoring, not understanding. Sarcasm, mixed messages (“great service” said angrily), and new wording it has no signals for will be misclassified. That is exactly what the audit-first step of a live deployment is for: the client&rsquo;s real inbox is sampled first, and the rules — or the LLM prompt — are tuned to it.</li>
-      </ol>
     </div>
   </section>
 </main>
@@ -195,7 +184,6 @@ blockquote{margin:0 0 16px;padding-left:16px;border-left:4px solid var(--crimson
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="mono">USSARI LABS&nbsp;&nbsp;—&nbsp;&nbsp;INBOX / CRM TRIAGE DEMO</p>
-    <p class="mono">Demo — rule-based, runs in your browser, nothing sent anywhere.</p>
   </div>
 </footer>
 
@@ -367,19 +355,19 @@ blockquote{margin:0 0 16px;padding-left:16px;border-left:4px solid var(--crimson
 
   var SAMPLES = [
     {
-      id: 'lead', label: 'Sales lead', title: 'SAMPLE — Sales lead',
+      id: 'lead', label: 'Sales lead', title: 'Sales lead',
       text: 'Hello, I run a small retail shop in Lahore and I am interested in your AI automation service. Could you send me a quote for automating our customer replies and stock alerts? Our budget is around Rs 150,000. Please reply this week.'
     },
     {
-      id: 'complaint', label: 'Complaint', title: 'SAMPLE — Complaint',
+      id: 'complaint', label: 'Complaint', title: 'Complaint',
       text: 'This is unacceptable. Your software stopped working yesterday, my orders are stuck, and nobody has replied for three days. I paid Rs 45,000 and I want a refund immediately or I will take this further.'
     },
     {
-      id: 'supplier', label: 'Supplier message', title: 'SAMPLE — Supplier message',
+      id: 'supplier', label: 'Supplier message', title: 'Supplier message',
       text: 'Hi, this is your packaging supplier. Invoice INV-2041 for Rs 82,500 is due on Friday. The next delivery of boxes is scheduled for Monday, please confirm you received this.'
     },
     {
-      id: 'spam', label: 'Spam', title: 'SAMPLE — Spam',
+      id: 'spam', label: 'Spam', title: 'Spam',
       text: 'CONGRATULATIONS! You have won $5,000 in FREE crypto! Click here now to claim your prize before it expires — guaranteed returns, double your Bitcoin today!'
     }
   ];
@@ -410,7 +398,7 @@ blockquote{margin:0 0 16px;padding-left:16px;border-left:4px solid var(--crimson
     b.type = 'button';
     b.className = 'sample-btn';
     b.setAttribute('data-sample', s.id);
-    b.innerHTML = '<span class="sample-tag">Sample — ' + s.label + '</span><strong>' + s.title + '</strong><span>' + s.text + '</span>';
+    b.innerHTML = '<strong>' + s.title + '</strong><span>' + s.text + '</span>';
     b.addEventListener('click', function () { input.value = s.text; input.focus(); });
     sampleGrid.appendChild(b);
   });
@@ -523,15 +511,11 @@ blockquote{margin:0 0 16px;padding-left:16px;border-left:4px solid var(--crimson
     var div = document.createElement('article');
     div.className = 'result';
     div.id = 'result-' + card.id;
-    var scoreLine = 'Scores — lead ' + result.scores.lead + ' · complaint ' + result.scores.complaint +
-      ' · supplier ' + result.scores.supplier + ' · spam ' + result.scores.spam +
-      (result.matched[result.category].length ? ' · matched: ' + esc(result.matched[result.category].join(', ')) : '');
     div.innerHTML =
       '<div class="result-head"><h3>#' + card.id + ' &nbsp;<span class="badge badge-' + esc(result.category) + '">' + esc(result.category) + '</span></h3>' +
       '<span class="urgency">Urgency ' + result.urgency + '<span class="out-of"> / 5</span></span></div>' +
       '<div class="result-body">' +
       '<blockquote>' + esc(card.details.snippet) + '</blockquote>' +
-      '<p class="scores">' + scoreLine + '</p>' +
       '<p class="mono" style="margin-bottom:8px">Why this urgency</p>' +
       '<ul class="reasons">' + result.reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
       '<label for="draft-' + card.id + '">Drafted reply — edit before sending</label>' +
@@ -551,7 +535,7 @@ blockquote{margin:0 0 16px;padding-left:16px;border-left:4px solid var(--crimson
   });
   document.getElementById('clear-btn').addEventListener('click', function () {
     cards.length = 0;
-    resultsEl.innerHTML = '<p style="margin-top:24px;color:var(--slate)">Board cleared. Paste a message above, or load a sample.</p>';
+    resultsEl.innerHTML = '<p style="margin-top:24px;color:var(--slate)">Board cleared. Paste a message above, or try an example.</p>';
     renderBoard();
   });
 

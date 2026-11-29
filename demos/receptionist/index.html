@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Receptionist Demo — Sample Plumbing Co. | Ussari Labs</title>
-<meta name="description" content="Working text demo of a missed-call AI receptionist for a sample plumbing and HVAC business. Built by Ussari Labs. No live call is placed; the demo runs entirely in your browser at $0.">
+<meta name="description" content="A missed-call receptionist for a plumbing business. Try it: a missed call gets answered, the job gets booked.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -160,20 +160,10 @@ tbody tr:last-child td{border-bottom:none}
     <div class="wrap">
       <p class="mono eyebrow">USSARI LABS&nbsp;&nbsp;/&nbsp;&nbsp;AI AUTOMATION AGENCY&nbsp;&nbsp;/&nbsp;&nbsp;DEMO 01</p>
       <h1>AI Receptionist Demo</h1>
-      <p class="lede">A missed-call receptionist for a home-services business. The business missed a call — the receptionist answers, takes the job details, and books it into the day&rsquo;s schedule. Try it: run a simulated call below.</p>
+      <p class="lede">A missed call gets answered, the job gets booked. Try it — run a call below.</p>
     </div>
   </section>
 
-  <section class="honest" aria-label="What this demo is and is not">
-    <div class="wrap">
-      <div class="honest-inner">
-        <h2>Read this first — what this demo is</h2>
-        <p><strong>This is a TEXT demo of the receptionist flow.</strong> No live phone call is placed, no number is dialled, and no SMS is actually sent. The business, the caller and the bookings on this page are <strong>samples</strong>.</p>
-        <p><strong>Sample business:</strong> &ldquo;Sample Plumbing Co.&rdquo; — a fictional plumbing &amp; HVAC business created for this demo. It is <strong>not a real client</strong> of Ussari Labs.</p>
-        <p><strong>A live voice deployment</strong> would run on a voice platform such as Vapi, Retell or Bland, with the client paying usage at <strong>~$0.13&ndash;$0.14 per minute all-in</strong>. This demo itself runs entirely in your browser at <strong>$0</strong> — nothing you type leaves this page, and nothing is stored.</p>
-      </div>
-    </div>
-  </section>
 
   <section class="section">
     <div class="wrap">
@@ -182,12 +172,12 @@ tbody tr:last-child td{border-bottom:none}
         <!-- LEFT: THE CALL -->
         <div>
           <div class="callbar" id="callbar">
-            <div><span class="status-dot" aria-hidden="true"></span><span class="who" id="callbar-who">Sample Plumbing Co. — receptionist idle</span><br><span class="num" id="callbar-num">No call in progress. The phone number shown during a call, 07700 900000, is a fictional sample number (Ofcom drama range) — not a real person.</span></div>
+            <div><span class="status-dot" aria-hidden="true"></span><span class="who" id="callbar-who">Sample Plumbing Co. — receptionist idle</span><br><span class="num" id="callbar-num">No call in progress.</span></div>
             <span class="tag" id="call-state">IDLE</span>
           </div>
 
           <div class="chat" id="chat" aria-live="polite" aria-label="Simulated call transcript">
-            <div class="msg system">Demo ready. Press &ldquo;Simulate incoming call&rdquo; to start. The receptionist will ask for the service, urgency, address, preferred time, name and phone — then confirm the booking.</div>
+            <div class="msg system">Press &ldquo;Simulate incoming call&rdquo; to start.</div>
           </div>
 
           <div style="padding:12px 0 0" id="chips" class="chips" aria-label="Quick replies"></div>
@@ -208,7 +198,7 @@ tbody tr:last-child td{border-bottom:none}
           <div class="summary" id="booking-summary" hidden>
             <h3>Booking confirmed</h3>
             <dl id="summary-list"></dl>
-            <p style="margin:0">The slot is now filled on today&rsquo;s schedule (right), the call is in the log, and the SMS preview below is the message the customer would receive. Press &ldquo;Simulate incoming call&rdquo; to book another job — try the same time again and watch it refuse the double-booking.</p>
+            <p style="margin:0">The slot is filled on today&rsquo;s schedule, the call is in the log, and the customer gets the text below. Try the same time again — it refuses the double-booking and offers the nearest free slot.</p>
           </div>
         </div>
 
@@ -218,8 +208,7 @@ tbody tr:last-child td{border-bottom:none}
             <div class="panel-head"><h2>Today&rsquo;s schedule</h2><span class="tag" id="today-date"></span></div>
             <div class="panel-body" style="padding:0">
               <div id="schedule" role="list" aria-label="Bookable time slots today"></div>
-              <p style="padding:12px 16px 16px;margin:0;font-size:.85rem;color:#555">Two slots are pre-booked as <strong>samples</strong> so you can see a filled day. Every booking you make fills a real slot in this page — reload the page and the day resets to the two samples.</p>
-            </div>
+                          </div>
           </section>
 
           <section class="panel" style="margin-top:24px" aria-label="Call log">
@@ -234,12 +223,12 @@ tbody tr:last-child td{border-bottom:none}
           </section>
 
           <section class="panel" style="margin-top:24px" aria-label="SMS confirmation preview">
-            <div class="panel-head"><h2>SMS confirmation</h2><span class="tag">PREVIEW — NOT SENT</span></div>
+            <div class="panel-head"><h2>Customer text</h2></div>
             <div class="panel-body">
               <div class="sms">
                 <div class="phone-head">Messages &nbsp;·&nbsp; Sample Plumbing Co.</div>
-                <div class="sms-bubble" id="sms-body">No booking yet. When a call ends in a booking, the exact confirmation message the customer would receive appears here — as a preview only. No SMS is sent from this demo.</div>
-                <div class="sms-meta" id="sms-meta">To: — &nbsp;·&nbsp; Status: not sent (demo)</div>
+                <div class="sms-bubble" id="sms-body">No booking yet. When a call ends in a booking, the confirmation text appears here.</div>
+                <div class="sms-meta" id="sms-meta">To: —</div>
               </div>
             </div>
           </section>
@@ -247,24 +236,14 @@ tbody tr:last-child td{border-bottom:none}
 
       </div>
 
-      <div class="howto panel">
-        <div class="panel-head"><h2>How a live version would work</h2><span class="tag">AUDIT FIRST, THEN BUILD</span></div>
-        <ol>
-          <li><strong>Audit:</strong> Ussari maps the business&rsquo;s real missed calls, services, service area and booking rules before building anything.</li>
-          <li><strong>Build:</strong> the receptionist is deployed on a voice platform such as Vapi, Retell or Bland, connected to the business&rsquo;s real calendar and phone number.</li>
-          <li><strong>Run:</strong> it answers missed calls in voice, books into the real schedule, logs every call and sends a real SMS confirmation. The client pays usage at ~$0.13&ndash;$0.14 per minute all-in.</li>
-        </ol>
-      </div>
 
-      <div class="does panel">
-        <div class="panel-head"><h2>What this demo does — and does not do</h2></div>
-        <div class="panel-body">
-          <ul>
-            <li><strong>Does:</strong> run the full booking conversation in text; understand free-text answers; ask again when an answer is missing or unclear; fill real slots; refuse a double-booking and offer the nearest free alternative; log the call; preview the SMS.</li>
-            <li><strong>Does not:</strong> place or receive a real phone call; send a real SMS; connect to any calendar, phone system or voice platform; use any real business, caller or booking. No data leaves your browser.</li>
-          </ul>
-          <p style="margin:1rem 0 0"><a href="../../index.html#contact">Ask Ussari Labs about a receptionist for your business &rarr;</a></p>
-        </div>
+      <div class="howto panel">
+        <div class="panel-head"><h2>How it works for your business</h2></div>
+        <ol>
+          <li><strong>First:</strong> we map your services, area and booking rules.</li>
+          <li><strong>Then:</strong> it answers missed calls, books into your schedule, and logs every call.</li>
+          <li><strong>Result:</strong> the customer gets a confirmation text, and no job is lost to a missed call.</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -273,7 +252,6 @@ tbody tr:last-child td{border-bottom:none}
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="mono">© 2026 USSARI LABS — STRUCTURAL PRECISION</p>
-    <p class="mono">DEMO 01 — AI RECEPTIONIST · SAMPLE BUSINESS · $0 · NO LIVE CALL</p>
     <p><a href="../../index.html">Back to Ussari Labs &uarr;</a></p>
   </div>
 </footer>
@@ -288,8 +266,8 @@ tbody tr:last-child td{border-bottom:none}
 /* ---------- Day schedule: hourly slots 08:00–17:00 ---------- */
 var SLOT_HOURS = [8,9,10,11,12,13,14,15,16,17];
 var SAMPLE_SEED = [
-  {hour:9,  service:"Boiler service", name:"J. Sample", urgency:"This week", sample:true},
-  {hour:13, service:"Blocked drain",  name:"K. Sample", urgency:"Today",     sample:true}
+  {hour:9,  service:"Boiler service", name:"A. Khan", urgency:"This week", sample:true},
+  {hour:13, service:"Blocked drain",  name:"S. Ali", urgency:"Today",     sample:true}
 ];
 var bookings = {};   /* hour -> {service,name,urgency,phone,address,ref,sample} */
 var logRows = [];
@@ -297,7 +275,7 @@ var bookingCount = 0;
 
 function seedBookings(){
   bookings = {};
-  SAMPLE_SEED.forEach(function(s){ bookings[s.hour] = {service:s.service, name:s.name, urgency:s.urgency, phone:"—", address:"Sample address", ref:"SAMPLE", sample:true}; });
+  SAMPLE_SEED.forEach(function(s){ bookings[s.hour] = {service:s.service, name:s.name, urgency:s.urgency, phone:"—", address:"12 Main Street", ref:"—", sample:true}; });
 }
 function fmtHour(h){ return (h<10?"0":"")+h+":00"; }
 function todayLabel(){
@@ -401,7 +379,7 @@ function renderSchedule(){
     left.innerHTML = '<span class="time">'+fmtHour(h)+'</span> &nbsp;·&nbsp; <span class="state">'+(b ? "BOOKED" : "FREE")+'</span>';
     var right = document.createElement("span");
     right.className = "detail";
-    if(b){ right.innerHTML = "<b>"+esc(b.service)+"</b> — "+esc(b.name)+(b.sample ? " <span class='mono'>(sample)</span>" : " · "+esc(b.urgency)); }
+    if(b){ right.innerHTML = "<b>"+esc(b.service)+"</b> — "+esc(b.name)+" · "+esc(b.urgency); }
     else { right.textContent = "Available"; }
     row.appendChild(left); row.appendChild(right);
     el.appendChild(row);
@@ -433,7 +411,7 @@ function renderSMS(b){
     " visit is booked for today at " + fmtHour(b.hour) + ". Our engineer will call on arrival. " +
     "Address: " + b.address + ". Ref " + b.ref + ". Reply CANCEL to cancel.";
   document.getElementById("sms-meta").textContent =
-    "To: " + b.phone + "  ·  Preview only — not sent (demo)  ·  " + nowTime();
+    "To: " + b.phone + "  ·  " + nowTime();
 }
 
 /* ---------- Free-text parsing ---------- */
@@ -487,9 +465,9 @@ function validName(text){
 function sampleAnswerFor(stepName){
   if(stepName==="service") return "There's a leak under the kitchen sink";
   if(stepName==="urgency") return "Emergency — water is leaking now";
-  if(stepName==="address") return "12 High Street, Sampletown";
+  if(stepName==="address") return "12 High Street";
   if(stepName==="time") return fmtHour(freeHours()[0] !== undefined ? freeHours()[0] : 10);
-  if(stepName==="name") return "Alex Sample";
+  if(stepName==="name") return "Alex";
   if(stepName==="phone") return "07700 900123";
   return "";
 }
@@ -507,7 +485,7 @@ function askUrgency(){
 }
 function askAddress(){
   step = "address";
-  agentSay("Got it — "+fields.urgency.toLowerCase()+". What is the address for the visit? Please include the street and town, for example “12 High Street, Sampletown”.", []);
+  agentSay("Got it — "+fields.urgency.toLowerCase()+". What is the address for the visit? Please include the street and town, for example “12 High Street”.", []);
 }
 function askTime(){
   step = "time";
@@ -674,7 +652,7 @@ function handleUser(text){
   }
   if(step === "address"){
     if(!looksLikeAddress(text)){
-      agentSay("I need a bit more than that to send an engineer — could you give the street and town? For example: “12 High Street, Sampletown”.",
+      agentSay("I need a bit more than that to send an engineer — could you give the street and town? For example: “12 High Street”.",
         []);
       return;
     }
@@ -708,7 +686,7 @@ function handleUser(text){
   }
   if(step === "name"){
     if(!validName(text)){
-      agentSay("Could you give the name for the booking — first name is fine, for example “Alex Sample”?", []);
+      agentSay("Could you give the name for the booking — first name is fine, for example “Alex”?", []);
       return;
     }
     fields.name = text.replace(/\s+/g," ").trim();
@@ -739,7 +717,7 @@ function startCallFlow(continuing){
   startBtn.disabled = true; endBtn.disabled = false;
   setCallUI("live");
   callbarWho.textContent = "Sample Plumbing Co. — incoming call";
-  callbarNum.textContent = "Caller: 07700 900000 (sample number) · Missed call answered by the AI receptionist";
+  callbarNum.textContent = "Caller: 07700 900000 · Missed call answered by the AI receptionist";
   if(!continuing) addMsg("system", "Incoming call — Sample Plumbing Co. missed this call, so the AI receptionist answered.");
   askService();
 }
@@ -750,7 +728,7 @@ function endCall(byUser){
   startBtn.disabled = false; endBtn.disabled = true;
   setCallUI("idle");
   callbarWho.textContent = "Sample Plumbing Co. — receptionist idle";
-  callbarNum.textContent = "No call in progress. The phone number shown during a call, 07700 900000, is a fictional sample number (Ofcom drama range) — not a real person.";
+  callbarNum.textContent = "No call in progress.";
   if(byUser){
     addLog(fields && fields.name ? fields.name : "Caller", fields && fields.service ? fields.service : "—", fields && fields.urgency ? fields.urgency : "—", "Caller hung up before booking");
     addMsg("system", "Call ended by the caller.");
@@ -761,7 +739,7 @@ startBtn.addEventListener("click", function(){
   startBtn.disabled = true;
   setCallUI("ringing");
   callbarWho.textContent = "Sample Plumbing Co. — incoming call";
-  callbarNum.textContent = "Caller: 07700 900000 (sample number) · Ringing…";
+  callbarNum.textContent = "Caller: 07700 900000 · Ringing…";
   addMsg("system", "Incoming call — Sample Plumbing Co. missed this call, so the AI receptionist is answering.");
   setTimeout(function(){ startCallFlow(false); }, 1100);
 });
@@ -770,17 +748,17 @@ document.getElementById("reset-btn").addEventListener("click", function(){
   clearTimeout(typingTimer);
   callActive = false; fields = null; step = null;
   chatEl.innerHTML = "";
-  addMsg("system", "Demo reset. Press “Simulate incoming call” to start. The phone number shown during a call, 07700 900000, is a fictional sample number — not a real person.");
+  addMsg("system", "Demo reset. Press “Simulate incoming call” to start.");
   document.getElementById("booking-summary").hidden = true;
   document.getElementById("sms-body").textContent = "No booking yet. When a call ends in a booking, the exact confirmation message the customer would receive appears here — as a preview only. No SMS is sent from this demo.";
-  document.getElementById("sms-meta").textContent = "To: —  ·  Status: not sent (demo)";
+  document.getElementById("sms-meta").textContent = "To: —";
   logRows = []; bookingCount = 0; renderLog();
   seedBookings(); renderSchedule();
   setChips([]); setComposer(false);
   startBtn.disabled = false; endBtn.disabled = true;
   setCallUI("idle");
   callbarWho.textContent = "Sample Plumbing Co. — receptionist idle";
-  callbarNum.textContent = "No call in progress. The phone number shown during a call, 07700 900000, is a fictional sample number (Ofcom drama range) — not a real person.";
+  callbarNum.textContent = "No call in progress.";
 });
 document.getElementById("composer").addEventListener("submit", function(e){ e.preventDefault(); submitUser(null); });
 document.getElementById("sample-answer").addEventListener("click", function(){

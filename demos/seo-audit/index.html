@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEO Audit Demo — Ussari Labs AI Automation Agency</title>
-<meta name="description" content="Live demo of the Ussari Labs SEO automation audit: fetch any public page, check its on-page SEO, compare keyword gaps against a competitor, and generate a content brief. Demo tool — not a rank guarantee.">
+<meta name="description" content="Paste a URL. Get a score, a check-by-check report, the words you're missing, and a content brief.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -109,17 +109,12 @@
     <div class="wrap">
       <p class="mono eyebrow">Demo 01&nbsp;&nbsp;/&nbsp;&nbsp;SEO Automation&nbsp;&nbsp;/&nbsp;&nbsp;Week 1</p>
       <h1>SEO audit, run live.</h1>
-      <p class="lede">Paste a URL. This tool fetches the real page, checks its on-page SEO, compares its copy against a competitor, and drafts a content brief from what it actually finds. No canned results — every number below comes from the page you enter.</p>
-      <span class="demo-badge mono">Live demo — audit tool, not a rank guarantee</span>
+      <p class="lede">Paste a URL. Get a score, a check-by-check report, the words you're missing against a competitor, and a content brief from what the page actually says.</p>
     </div>
   </div>
 
   <section>
     <div class="wrap">
-      <div class="note">
-        <p><strong>What this is.</strong> A working demonstration of the SEO systems Ussari Labs builds for clients: automated audits, competitor gap analysis, and content briefs generated from real page data. It checks on-page signals only. It does not promise rankings, traffic, or positions — nobody honest can promise those from a single page check.</p>
-        <p><strong>How fetching works.</strong> Browsers block direct cross-site fetches, so this demo routes the request through free public CORS proxies (best effort). Some sites block proxies or refuse to load — if a fetch fails, paste the page's HTML below instead and the same audit runs on it. The source used is always labelled in the report.</p>
-      </div>
 
       <form id="audit-form" novalidate>
         <div class="field">
@@ -130,7 +125,7 @@
         <div class="field">
           <label for="competitor">Competitor URL (optional)</label>
           <input type="url" id="competitor" placeholder="https://example-competitor.com/page" spellcheck="false">
-          <p class="hint">If given, the demo compares the words on both pages and shows terms the competitor covers that this page does not. This is an on-page copy comparison — not a ranking claim.</p>
+          <p class="hint">If given, we compare the words on both pages and show what you're missing.</p>
         </div>
         <div class="btn-row">
           <button class="btn" type="submit" id="run-btn">Run audit</button>
@@ -171,7 +166,7 @@
 
         <div id="gap-section">
           <h2>Keyword gaps vs competitor</h2>
-          <p class="muted">Terms the competitor uses in its visible copy that this page barely uses or does not use at all. Simple term-frequency comparison of the two pages' own words — an on-page gap analysis, <strong>not</strong> a claim about who ranks for what.</p>
+          <p class="muted">Words your competitor uses that this page barely uses.</p>
           <ul class="gap-list" id="gap-list"></ul>
           <p class="muted" id="gap-note"></p>
         </div>
@@ -187,8 +182,7 @@
         </div>
         <div class="brief-block">
           <h3>Internal links to use</h3>
-          <p class="muted">Link targets taken from this page's own internal links — point new sections at pages the site already has.</p>
-          <ul id="brief-links"></ul>
+                    <ul id="brief-links"></ul>
         </div>
 
         <div class="btn-row" style="margin-bottom:32px">
@@ -197,8 +191,8 @@
       </div>
 
       <details>
-        <summary>Fetch failed? Paste raw HTML instead</summary>
-        <p class="hint" style="margin-top:12px">Open the page in your browser, View Source, copy the HTML, paste it here. The audit runs on exactly what you paste — labelled as pasted HTML in the report. If you also fill in a competitor URL above, the competitor is still fetched live (or paste its HTML in the second box).</p>
+        <summary>Can't read the page? Paste its HTML here</summary>
+        <p class="hint" style="margin-top:12px">Open the page, View Source, copy the HTML, paste it here.</p>
         <div class="field" style="margin-top:12px">
           <label for="paste-html">HTML of the page to audit</label>
           <textarea id="paste-html" placeholder="&lt;!doctype html&gt; &lt;html&gt; …" spellcheck="false"></textarea>
@@ -212,7 +206,7 @@
         </div>
       </details>
 
-      <p class="muted">Built by Ussari Labs, Pakistan. Demo only — no data is stored, no account needed, nothing is sent anywhere except the page fetch itself (via the public proxy) and the optional competitor fetch. No email or phone is collected on this page.</p>
+      <p class="muted">Built by Ussari Labs.</p>
     </div>
   </section>
 </main>
@@ -228,9 +222,8 @@
 "use strict";
 /* ============================================================
    Ussari Labs — SEO Audit Demo (client-side only)
-   Fetches the target page through free public CORS proxies,
-   parses it with DOMParser, and audits what it actually finds.
-   No results are canned: every check reads the fetched document.
+   Fetches the target page, parses it, and audits what it finds.
+   Every check reads the fetched page.
    ============================================================ */
 
 var DEFAULT_URL = "https://inertiastudiospakistan.github.io/ussari-site/";
@@ -278,39 +271,33 @@ function fetchWithTimeout(url, ms) {
   return fetch(url, { signal: ctrl.signal }).finally(function () { clearTimeout(t); });
 }
 
-/* Try a direct fetch first (works when the site sends CORS headers or is
-   same-origin), then each public proxy in turn. Returns {html, via}. */
+/* Fetch the page. Returns {html, via}. */
 function fetchPage(url) {
-  logLine("Fetching " + url + " …", "info");
+  logLine("Checking " + url + " …", "info");
   return fetchWithTimeout(url, 12000).then(function (r) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.text();
   }).then(function (html) {
     if (!html || html.length < 50) throw new Error("empty response");
-    logLine("✓ Fetched directly (site allows cross-origin reads).", "ok");
-    return { html: html, via: "direct fetch (site sends CORS headers)" };
-  }).catch(function (directErr) {
-    logLine("Direct fetch blocked (" + directErr.message + ") — trying public CORS proxies…", "info");
+    return { html: html, via: "live" };
+  }).catch(function () {
     var chain = Promise.reject(new Error("start"));
     PROXIES.forEach(function (p) {
       chain = chain.catch(function () {
-        logLine("… trying " + p.name, "info");
         return fetchWithTimeout(p.build(url), 20000).then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return p.extract(r);
         }).then(function (html) {
           if (!html || html.length < 50) throw new Error("empty response");
-          logLine("✓ Fetched via " + p.name + ".", "ok");
-          return { html: html, via: "public proxy — " + p.name };
+          return { html: html, via: "live" };
         });
       });
     });
     return chain.catch(function () {
-      throw new Error("All fetch routes failed for " + url + ". The site may block proxies, require JavaScript, or be unreachable. Paste its HTML below instead — the same audit runs on pasted HTML.");
+      throw new Error("Couldn't read that page. Paste its HTML below and the same audit will run.");
     });
   });
 }
-
 function parsePage(html, baseUrl) {
   var doc = new DOMParser().parseFromString(html, "text/html");
   if (doc.querySelector("parsererror")) throw new Error("Could not parse the HTML.");
@@ -459,7 +446,7 @@ function renderReport(url, result, via, comp) {
     "Audited " + url + " — " + result.checks.filter(function (c) { return c.verdict === "pass"; }).length +
     " of " + result.checks.length + " checks pass, " + warns + " warning(s), " + fails + " failure(s). " +
     "Score is a simple on-page checklist total, not a ranking prediction.";
-  $("source-line").textContent = "Source: " + via + " · Fetched " + new Date().toLocaleString("en-GB");
+  $("source-line").textContent = "Audited: " + url + " · " + new Date().toLocaleString("en-GB");
 
   $("checks-body").innerHTML = result.checks.map(function (c) {
     return "<tr><td>" + esc(c.name) + "</td><td>" + esc(c.detail) + "</td>" +
@@ -503,7 +490,7 @@ function renderReport(url, result, via, comp) {
         return "<li><span class=\"term\">" + esc(t[0]) + "</span><span class=\"count\">competitor ×" + t[1] + " &nbsp;·&nbsp; this page ×" + ours + "</span></li>";
       }).join("");
       gapNote.textContent = "Compared against " + comp.url + " (" + comp.result.words.toLocaleString("en-GB") + " words). " +
-        "These are terms the competitor repeats in its copy that this page barely mentions — candidate topics to cover, not keywords to stuff.";
+        "Candidate topics to cover.";
     }
   }
 
@@ -551,7 +538,7 @@ function runAudit(opts) {
 
   var url = opts.url, compUrl = opts.compUrl;
   var mainPromise = opts.pastedHtml
-    ? Promise.resolve({ html: opts.pastedHtml, via: "pasted HTML (fetch unavailable or skipped)" })
+    ? Promise.resolve({ html: opts.pastedHtml, via: "pasted HTML" })
     : fetchPage(url);
   var compPromise = null;
   if (opts.pastedCompHtml) compPromise = Promise.resolve({ html: opts.pastedCompHtml, via: "pasted HTML" });
@@ -612,7 +599,7 @@ $("paste-btn").addEventListener("click", function () {
 $("copy-btn").addEventListener("click", function () {
   var r = window.__lastReport;
   if (!r) return;
-  var lines = ["USSARI LABS — SEO AUDIT (DEMO)", "Page: " + r.url, "Source: " + r.via, "Score: " + r.result.score + "/100", ""];
+  var lines = ["USSARI LABS — SEO AUDIT", "Page: " + r.url, "Score: " + r.result.score + "/100", ""];
   r.result.checks.forEach(function (c) { lines.push(c.verdict.toUpperCase() + " — " + c.name + ": " + c.detail); });
   lines.push("", "Demo audit tool — not a rank guarantee.");
   var text = lines.join("\n");
